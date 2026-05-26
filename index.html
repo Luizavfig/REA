@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!--
+    ╔══════════════════════════════════════════════════════════╗
+    ║   REA – Acessibilidade Digital para Pessoas com          ║
+    ║         Baixa Visão                                      ║
+    ║                                                          ║
+    ║   Autora      : Luiza Figueiredo Velasque                ║
+    ║   Matrícula   : 2310102544                               ║
+    ║   Instituição : UNIPAMPA – Alegrete, RS                  ║
+    ║   Data        : Maio de 2026                             ║
+    ║                                                          ║
+    ║   Licença Código  : MIT License (Software Livre)         ║
+    ║   Licença Conteúdo: Creative Commons CC BY 4.0           ║
+    ║   Versão          : 1.0.0                                ║
+    ╚══════════════════════════════════════════════════════════╝
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+        content="Recurso Educacional Aberto sobre Acessibilidade Digital para Pessoas com Baixa Visão. Autora: Luiza Figueiredo." />
+  <meta name="author"    content="Luiza Figueiredo" />
+  <meta name="keywords"  content="acessibilidade digital, baixa visão, REA, inclusão, WCAG" />
+
+  <!-- Open Graph (compartilhamento em redes sociais) -->
+  <meta property="og:title"       content="Acessibilidade Digital – REA por Luiza Figueiredo" />
+  <meta property="og:description" content="Recurso Educacional Aberto sobre Acessibilidade Digital para Pessoas com Baixa Visão." />
+  <meta property="og:type"        content="website" />
+
+  <title>Acessibilidade Digital — REA | Luiza Figueiredo</title>
+
+  <!-- Folha de estilos principal -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Pré-carregamento das fontes do Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body>
+
+  <!-- ══ SKIP LINK – Acessibilidade por teclado ══ -->
+  <a class="skip-link" href="#conteudo-principal">
+    Pular para o conteúdo principal
+  </a>
+
+  <!-- ════════════════════════════════════════════
+       BARRA DE ACESSIBILIDADE (fixada no topo)
+  ════════════════════════════════════════════ -->
+  <nav id="a11y-bar"
+       role="navigation"
+       aria-label="Controles de acessibilidade">
+
+    <!-- Rótulo -->
+    <span class="a11y-bar__label" aria-hidden="true">♿ Acessibilidade</span>
+
+    <!-- Grupo: Tamanho da fonte -->
+    <div class="a11y-bar__group" role="group" aria-label="Tamanho da fonte">
+      <button
+        id="font-decrease"
+        class="a11y-btn"
+        aria-label="Diminuir tamanho da fonte"
+        title="Diminuir fonte (Alt + -)">
+        A−
+      </button>
+
+      <span
+        id="font-scale-display"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        title="Tamanho atual da fonte">
+        100%
+      </span>
+
+      <button
+        id="font-increase"
+        class="a11y-btn"
+        aria-label="Aumentar tamanho da fonte"
+        title="Aumentar fonte (Alt + +)">
+        A+
+      </button>
+
+      <button
+        id="font-reset"
+        class="a11y-btn"
+        aria-label="Restaurar tamanho padrão da fonte"
+        title="Restaurar fonte (Alt + 0)">
+        ↺
+      </button>
+    </div>
+
+    <div class="a11y-divider" aria-hidden="true"></div>
+
+    <!-- Grupo: Alto Contraste -->
+    <div class="a11y-bar__group">
+      <button
+        id="toggle-contrast"
+        class="a11y-btn contrast-btn"
+        aria-pressed="false"
+        aria-label="Alternar modo alto contraste"
+        title="Alto contraste (Alt + C)">
+        ◑ Alto Contraste
+      </button>
+    </div>
+
+    <div class="a11y-divider" aria-hidden="true"></div>
+
+    <!-- Grupo: Simulações -->
+    <div class="a11y-bar__group" role="group" aria-label="Simulações de baixa visão">
+      <label for="sim-select" class="a11y-bar__label">Simular:</label>
+      <select
+        id="sim-select"
+        class="sim-select"
+        aria-label="Selecionar simulação de baixa visão">
+        <option value="none">Nenhuma simulação</option>
+        <option value="sim-blur">Visão Turva</option>
+        <option value="sim-contrast">Baixo Contraste</option>
+        <option value="sim-focus">Campo Visual Reduzido</option>
+        <option value="sim-lowsharp">Baixa Nitidez</option>
+      </select>
+    </div>
+  </nav>
+  <!-- /a11y-bar -->
+
+
+  <!-- ════════════════════════════════════════════
+       CONTEÚDO PRINCIPAL
+  ════════════════════════════════════════════ -->
+  <main id="conteudo-principal">
+
+    <!-- ┌─────────────────────────────────────┐
+         │  HERO – Seção inicial impactante     │
+         └─────────────────────────────────────┘ -->
+    <section id="hero" aria-labelledby="hero-title">
+
+      <!-- Grade decorativa de fundo -->
+      <div class="hero-grid" aria-hidden="true"></div>
+
+      <!-- Orbes de fundo -->
+      <div class="hero-orb hero-orb--1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb--2" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb--3" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+
+        <!-- Badge / Eyebrow -->
+        <div class="hero__badge" aria-label="Tipo de recurso">
+          <span class="hero__badge-dot" aria-hidden="true"></span>
+          Recurso Educacional Aberto · CC BY 4.0 · MIT License
+        </div>
+
+        <!-- Título principal -->
+        <h1 class="hero__title" id="hero-title">
+          <em>Acessibilidade Digital</em><br />
+          para Pessoas com<br />
+          Baixa Visão
+        </h1>
+
+        <!-- Subtítulo -->
+        <p class="hero__subtitle">
+          Compreenda as barreiras digitais, experimente simulações reais
+          e descubra como projetar tecnologia que inclui a todos.
+        </p>
+
+        <!-- Botões de ação -->
+        <div class="hero__cta-row">
+          <a href="#o-que-e" class="btn-primary" aria-label="Explorar o conteúdo do projeto">
+            <span aria-hidden="true">→</span> Explorar Conteúdo
+          </a>
+          <a href="#simulacao" class="btn-outline" aria-label="Ir para a demonstração prática">
+            <span aria-hidden="true">🔬</span> Ver Demonstração
+          </a>
+        </div>
+
+      </div><!-- /hero__inner -->
+
+      <!-- Indicador de scroll -->
+      <div class="hero__scroll" role="button" tabindex="0"
+           aria-label="Rolar para a próxima seção">
+        <span>Rolar</span>
+        <div class="scroll-arrow" aria-hidden="true">↓</div>
+      </div>
+
+    </section>
+    <!-- /hero -->
+
+
+    <!-- ┌─────────────────────────────────────┐
+         │  O QUE É ACESSIBILIDADE DIGITAL?    │
+         └─────────────────────────────────────┘ -->
+    <section id="o-que-e"
+             class="section"
+             aria-labelledby="title-o-que-e">
+      <div class="container">
+
+        <div class="what-is-grid">
+
+          <!-- Ilustração decorativa -->
+          <div class="what-is__visual reveal">
+            <figure
+              class="eye-illustration"
+              role="img"
+              aria-label="Ilustração abstrata de um olho representando visão e acessibilidade">
+              <div class="eye-ring" aria-hidden="true"></div>
+              <div class="eye-ring" aria-hidden="true"></div>
+              <div class="eye-ring" aria-hidden="true"></div>
+              <div class="eye-center" aria-hidden="true">👁</div>
+            </figure>
+          </div>
+
+          <!-- Conteúdo textual -->
+          <div class="what-is__content reveal reveal-delay-1">
+            <h2 id="title-o-que-e">
+              O que é<br /><em>Acessibilidade Digital?</em>
+            </h2>
+
+            <p>
+              Acessibilidade digital é a prática de projetar e desenvolver sites,
+              aplicativos e conteúdos digitais para que <strong>todas as pessoas</strong>
+              possam utilizá-los, independentemente de suas habilidades físicas,
+              cognitivas ou sensoriais.
+            </p>
+
+            <p>
+              Para pessoas com baixa visão — que enxergam parcialmente mesmo com
+              correção — a web pode ser um espaço repleto de obstáculos invisíveis:
+              fontes minúsculas, baixo contraste, imagens sem descrição e interfaces
+              que não respondem a ampliação de tela.
+            </p>
+
+            <p>
+              A acessibilidade não é um recurso opcional. É um <strong>direito humano</strong>
+              e, no Brasil, uma exigência legal amparada pela Lei nº 13.146/2015
+              (Lei Brasileira de Inclusão).
+            </p>
+
+            <!-- Estatísticas -->
+            <div class="stat-row" role="list" aria-label="Dados sobre deficiência visual">
+              <div class="stat" role="listitem">
+                <div class="stat__number"
+                     data-target="253"
+                     data-suffix="M"
+                     aria-label="253 milhões de pessoas">0</div>
+                <div class="stat__label">pessoas com def. visual no mundo</div>
+              </div>
+              <div class="stat" role="listitem">
+                <div class="stat__number"
+                     data-target="6.5"
+                     data-suffix="M"
+                     aria-label="6,5 milhões de pessoas">0</div>
+                <div class="stat__label">pessoas com baixa visão no Brasil</div>
+              </div>
+              <div class="stat" role="listitem">
+                <div class="stat__number"
+                     data-target="96"
+                     data-suffix="%"
+                     aria-label="96%">0</div>
+                <div class="stat__label">dos sites falham em acessibilidade</div>
+              </div>
+            </div>
+
+          </div><!-- /what-is__content -->
+
+        </div><!-- /what-is-grid -->
+
+      </div><!-- /container -->
+    </section>
+
+
+    <!-- ┌─────────────────────────────────────┐
+         │  DEMONSTRAÇÃO DE SIMULAÇÃO          │
+         └─────────────────────────────────────┘ -->
+    <section id="simulacao"
+             class="section"
+             aria-labelledby="title-simulacao">
+      <div class="container">
+
+        <header class="section__header reveal">
+          <p class="section__eyebrow" aria-hidden="true">Experiência Prática</p>
+          <h2 class="section__title" id="title-simulacao">
+            Simule a <em>Baixa Visão</em>
+          </h2>
+          <p class="section__desc">
+            Experimente como pessoas com deficiência visual percebem
+            o conteúdo digital. Clique nos botões abaixo para ativar
+            as simulações na área de preview.
+          </p>
+        </header>
+
+        <!-- Demo interativa -->
+        <div class="sim-demo reveal reveal-delay-1">
+
+          <!-- Controles da demo -->
+          <div class="sim-demo__controls"
+               role="group"
+               aria-label="Botões de simulação de baixa visão">
+            <span class="sim-demo__controls-label" aria-hidden="true">
+              Ativar simulação:
+            </span>
+
+            <button
+              class="sim-btn active"
+              data-sim="none"
+              aria-pressed="true"
+              aria-label="Sem simulação – visão normal">
+              👁 Normal
+            </button>
+
+            <button
+              class="sim-btn"
+              data-sim="sim-blur"
+              aria-pressed="false"
+              aria-label="Simular visão turva">
+              🌀 Visão Turva
+            </button>
+
+            <button
+              class="sim-btn"
+              data-sim="sim-contrast"
+              aria-pressed="false"
+              aria-label="Simular baixo contraste">
+              🔅 Baixo Contraste
+            </button>
+
+            <button
+              class="sim-btn"
+              data-sim="sim-focus"
+              aria-pressed="false"
+              aria-label="Simular campo visual reduzido">
+              🔵 Campo Visual
+            </button>
+
+            <button
+              class="sim-btn"
+              data-sim="sim-lowsharp"
+              aria-pressed="false"
+              aria-label="Simular baixa nitidez">
+              🌫 Baixa Nitidez
+            </button>
+          </div>
+
+          <!-- Área de preview (o filtro é aplicado aqui via JS) -->
+          <div id="sim-preview"
+               class="sim-demo__preview"
+               aria-live="polite"
+               aria-label="Área de visualização da simulação">
+
+            <!-- Artigo de exemplo simulado -->
+            <article class="preview-article">
+
+              <div class="preview-img-placeholder"
+                   role="img"
+                   aria-label="Imagem ilustrativa de exemplo">
+                🏛
+              </div>
+
+              <h3>Guia de Acessibilidade Web</h3>
+
+              <p>
+                Este é um exemplo de conteúdo digital com boas práticas
+                de acessibilidade: tamanho de fonte legível, contraste
+                adequado e estrutura clara. Observe como o conteúdo fica
+                ao aplicar as simulações de baixa visão.
+              </p>
+
+              <p>
+                Usuários com baixa visão dependem de
+                <span class="preview-link">leitores de tela</span> e
+                ampliadores para navegar. Um site bem projetado funciona
+                perfeitamente com todas essas ferramentas.
+              </p>
+
+            </article>
+
+          </div><!-- /sim-preview -->
+
+        </div><!-- /sim-demo -->
+
+        <!-- Caixa de informações sobre a simulação ativa -->
+        <aside class="sim-info-box reveal reveal-delay-2"
+               aria-live="polite"
+               aria-label="Descrição da simulação ativa">
+          <p id="sim-info-text">
+            Nenhuma simulação ativa. Esta é a visualização padrão de um site
+            acessível e bem projetado.
+          </p>
+        </aside>
+
+      </div><!-- /container -->
+    </section>
+
+
+    <!-- ┌─────────────────────────────────────┐
+         │  WCAG – OS 4 PRINCÍPIOS             │
+         └─────────────────────────────────────┘ -->
+    <section id="wcag"
+             class="section"
+             aria-labelledby="title-wcag">
+      <div class="container">
+
+        <header class="section__header reveal">
+          <p class="section__eyebrow" aria-hidden="true">Diretrizes Internacionais</p>
+          <h2 class="section__title" id="title-wcag">
+            Os 4 Princípios da <em>WCAG</em>
+          </h2>
+          <p class="section__desc">
+            As Diretrizes de Acessibilidade para Conteúdo Web (WCAG 2.1)
+            são o padrão internacional que guia a criação de experiências
+            digitais inclusivas.
+          </p>
+        </header>
+
+        <div class="wcag-grid" role="list">
+
+          <div class="wcag-principle reveal" role="listitem">
+            <p class="wcag-principle__label">Princípio 1</p>
+            <h3>Perceptível</h3>
+            <p>
+              As informações e componentes da interface devem ser apresentados
+              de forma que os usuários possam percebê-los. Inclui alternativas
+              em texto para conteúdo não textual, legendas e adaptações de
+              apresentação sem perda de informação.
+            </p>
+          </div>
+
+          <div class="wcag-principle reveal reveal-delay-1" role="listitem">
+            <p class="wcag-principle__label">Princípio 2</p>
+            <h3>Operável</h3>
+            <p>
+              Os componentes de interface e a navegação devem ser operáveis.
+              Toda funcionalidade deve ser acessível via teclado, com tempo
+              suficiente para leitura e sem conteúdos que causem convulsões.
+            </p>
+          </div>
+
+          <div class="wcag-principle reveal reveal-delay-2" role="listitem">
+            <p class="wcag-principle__label">Princípio 3</p>
+            <h3>Compreensível</h3>
+            <p>
+              As informações e operações da interface devem ser compreensíveis.
+              Textos legíveis, comportamento previsível e assistência para
+              evitar e corrigir erros são pilares deste princípio.
+            </p>
+          </div>
+
+          <div class="wcag-principle reveal reveal-delay-3" role="listitem">
+            <p class="wcag-principle__label">Princípio 4</p>
+            <h3>Robusto</h3>
+            <p>
+              O conteúdo deve ser robusto o suficiente para ser interpretado
+              por tecnologias assistivas. Compatibilidade com leitores de tela
+              e navegadores atuais e futuros é essencial.
+            </p>
+          </div>
+
+        </div><!-- /wcag-grid -->
+
+      </div><!-- /container -->
+    </section>
+
+
+    <!-- ┌─────────────────────────────────────┐
+         │  BARREIRAS DIGITAIS                 │
+         └─────────────────────────────────────┘ -->
+    <section id="barreiras"
+             class="section"
+             aria-labelledby="title-barreiras">
+      <div class="container">
+
+        <header class="section__header reveal">
+          <p class="section__eyebrow" aria-hidden="true">Desafios Reais</p>
+          <h2 class="section__title" id="title-barreiras">
+            Barreiras <em>Digitais</em> Comuns
+          </h2>
+          <p class="section__desc">
+            Conheça os obstáculos mais frequentes que pessoas com baixa
+            visão enfrentam ao usar sites e aplicativos.
+          </p>
+        </header>
+
+        <ul class="barriers-list" aria-label="Lista de barreiras digitais comuns">
+
+          <li class="barrier-item reveal">
+            <div class="barrier-icon" aria-hidden="true">🔤</div>
+            <div>
+              <h4>Fontes muito pequenas</h4>
+              <p>Textos com menos de 16px tornam a leitura impossível para quem tem acuidade visual reduzida.</p>
+            </div>
+          </li>
+
+          <li class="barrier-item reveal reveal-delay-1">
+            <div class="barrier-icon" aria-hidden="true">🎨</div>
+            <div>
+              <h4>Baixo contraste</h4>
+              <p>Texto cinza claro sobre fundo branco pode ser invisível para quem tem dificuldade visual.</p>
+            </div>
+          </li>
+
+          <li class="barrier-item reveal reveal-delay-2">
+            <div class="barrier-icon" aria-hidden="true">🖼</div>
+            <div>
+              <h4>Imagens sem texto alternativo</h4>
+              <p>Infográficos e gráficos sem descrição alt tornam o conteúdo completamente inacessível.</p>
+            </div>
+          </li>
+
+          <li class="barrier-item reveal reveal-delay-3">
+            <div class="barrier-icon" aria-hidden="true">📐</div>
+            <div>
+              <h4>Layouts que quebram ao ampliar</h4>
+              <p>Sites que não funcionam em zoom 200%+ forçam o usuário a rolar horizontalmente.</p>
+            </div>
+          </li>
+
+          <li class="barrier-item reveal">
+            <div class="barrier-icon" aria-hidden="true">🔘</div>
+            <div>
+              <h4>Botões sem rótulo acessível</h4>
+              <p>Ícones sem texto ou aria-label são incompreensíveis para leitores de tela.</p>
+            </div>
+          </li>
+
+          <li class="barrier-item reveal reveal-delay-1">
+            <div class="barrier-icon" aria-hidden="true">⚡</div>
+            <div>
+              <h4>Conteúdo animado sem pausa</h4>
+              <p>Banners e carrosséis em movimento impedem a leitura e podem desorientar.</p>
+            </div>
+          </li>
+
+          <li class="barrier-item reveal reveal-delay-2">
+            <div class="barrier-icon" aria-hidden="true">📱</div>
+            <div>
+              <h4>Elementos toque muito pequenos</h4>
+              <p>Botões menores que 44×44px são difíceis de acionar com precisão reduzida.</p>
+            </div>
+          </li>
+
+          <li class="barrier-item reveal reveal-delay-3">
+            <div class="barrier-icon" aria-hidden="true">📄</div>
+            <div>
+              <h4>PDFs não acessíveis</h4>
+              <p>Documentos digitalizados como imagem não podem ser lidos por tecnologias assistivas.</p>
+            </div>
+          </li>
+
+        </ul>
+
+      </div><!-- /container -->
+    </section>
+
+
+    <!-- ┌─────────────────────────────────────┐
+         │  BOAS PRÁTICAS                      │
+         └─────────────────────────────────────┘ -->
+    <section id="boas-praticas"
+             class="section"
+             aria-labelledby="title-praticas">
+      <div class="container">
+
+        <header class="section__header reveal">
+          <p class="section__eyebrow" aria-hidden="true">Como Fazer Certo</p>
+          <h2 class="section__title" id="title-praticas">
+            <em>Boas Práticas</em> de Acessibilidade
+          </h2>
+          <p class="section__desc">
+            Pequenas mudanças no design e no código podem transformar
+            radicalmente a experiência de milhões de pessoas.
+          </p>
+        </header>
+
+        <ol class="practices-grid" aria-label="Lista de boas práticas de acessibilidade">
+
+          <li class="practice-card reveal">
+            <div class="practice-num" aria-hidden="true">01</div>
+            <div>
+              <h4>Contraste mínimo 4.5:1</h4>
+              <p>Garanta que texto sobre fundo tenha contraste suficiente. Use ferramentas como o WebAIM Contrast Checker para verificar.</p>
+            </div>
+          </li>
+
+          <li class="practice-card reveal reveal-delay-1">
+            <div class="practice-num" aria-hidden="true">02</div>
+            <div>
+              <h4>Fonte mínima de 16px</h4>
+              <p>Use tamanhos de fonte relativos (rem/em) e nunca abaixo de 1rem. Evite texto menor que 16px em conteúdo principal.</p>
+            </div>
+          </li>
+
+          <li class="practice-card reveal reveal-delay-2">
+            <div class="practice-num" aria-hidden="true">03</div>
+            <div>
+              <h4>Alt text descritivo em imagens</h4>
+              <p>Escreva alternativas textuais que descrevam o conteúdo e o propósito de cada imagem informativa.</p>
+            </div>
+          </li>
+
+          <li class="practice-card reveal reveal-delay-3">
+            <div class="practice-num" aria-hidden="true">04</div>
+            <div>
+              <h4>Navegação por teclado</h4>
+              <p>Todo elemento interativo deve ser focável e operar com Tab, Enter e teclas de seta sem necessidade de mouse.</p>
+            </div>
+          </li>
+
+          <li class="practice-card reveal">
+            <div class="practice-num" aria-hidden="true">05</div>
+            <div>
+              <h4>Estrutura HTML semântica</h4>
+              <p>Use h1–h6, nav, main, article, section corretamente. Leitores de tela usam essa estrutura para navegar.</p>
+            </div>
+          </li>
+
+          <li class="practice-card reveal reveal-delay-1">
+            <div class="practice-num" aria-hidden="true">06</div>
+            <div>
+              <h4>Zoom até 200% sem quebra</h4>
+              <p>O layout deve funcionar perfeitamente quando o usuário ampliar o navegador sem scroll horizontal.</p>
+            </div>
+          </li>
+
+          <li class="practice-card reveal reveal-delay-2">
+            <div class="practice-num" aria-hidden="true">07</div>
+            <div>
+              <h4>Foco visível e claro</h4>
+              <p>Nunca remova o outline de foco. Customize-o para ser bonito e altamente visível, como neste projeto.</p>
+            </div>
+          </li>
+
+          <li class="practice-card reveal reveal-delay-3">
+            <div class="practice-num" aria-hidden="true">08</div>
+            <div>
+              <h4>Textos descritivos em links</h4>
+              <p>Evite "clique aqui". Use "Leia mais sobre acessibilidade digital" para que o contexto seja claro fora de contexto.</p>
+            </div>
+          </li>
+
+        </ol>
+
+      </div><!-- /container -->
+    </section>
+
+
+    <!-- ┌─────────────────────────────────────┐
+         │  TECNOLOGIAS ASSISTIVAS             │
+         └─────────────────────────────────────┘ -->
+    <section id="tecnologias"
+             class="section"
+             aria-labelledby="title-tech">
+      <div class="container">
+
+        <header class="section__header reveal">
+          <p class="section__eyebrow" aria-hidden="true">Ferramentas de Inclusão</p>
+          <h2 class="section__title" id="title-tech">
+            Tecnologias <em>Assistivas</em>
+          </h2>
+          <p class="section__desc">
+            Recursos que ajudam pessoas com baixa visão a navegar,
+            ler e interagir com o mundo digital.
+          </p>
+        </header>
+
+        <ul class="tech-cards" aria-label="Tecnologias assistivas para baixa visão">
+
+          <li class="tech-card reveal">
+            <span class="tech-card__icon" aria-hidden="true">📢</span>
+            <h3 class="tech-card__name">Leitores de Tela</h3>
+            <p class="tech-card__desc">
+              NVDA, JAWS e VoiceOver convertem texto e interface em voz ou braille,
+              permitindo navegação completa sem visão.
+            </p>
+          </li>
+
+          <li class="tech-card reveal reveal-delay-1">
+            <span class="tech-card__icon" aria-hidden="true">🔍</span>
+            <h3 class="tech-card__name">Ampliadores de Tela</h3>
+            <p class="tech-card__desc">
+              ZoomText e Lupa do Windows ampliam partes da tela,
+              permitindo leitura de conteúdo em zoom de até 1600%.
+            </p>
+          </li>
+
+          <li class="tech-card reveal reveal-delay-2">
+            <span class="tech-card__icon" aria-hidden="true">🎨</span>
+            <h3 class="tech-card__name">Filtros de Cor</h3>
+            <p class="tech-card__desc">
+              Ajustes de temperatura de cor e modos de alto contraste
+              integrados ao sistema operacional melhoram a percepção visual.
+            </p>
+          </li>
+
+          <li class="tech-card reveal reveal-delay-3">
+            <span class="tech-card__icon" aria-hidden="true">⌨️</span>
+            <h3 class="tech-card__name">Navegação por Teclado</h3>
+            <p class="tech-card__desc">
+              Muitos usuários com baixa visão preferem o teclado ao mouse
+              por precisão. Teclas de atalho e Tab são essenciais.
+            </p>
+          </li>
+
+          <li class="tech-card reveal">
+            <span class="tech-card__icon" aria-hidden="true">🖥️</span>
+            <h3 class="tech-card__name">Monitores de Alta Resolução</h3>
+            <p class="tech-card__desc">
+              Displays 4K com DPI elevado permitem textos mais nítidos
+              e interfaces mais fáceis de ler em tamanhos reduzidos.
+            </p>
+          </li>
+
+          <li class="tech-card reveal reveal-delay-1">
+            <span class="tech-card__icon" aria-hidden="true">📱</span>
+            <h3 class="tech-card__name">Acessibilidade Mobile</h3>
+            <p class="tech-card__desc">
+              VoiceOver (iOS) e TalkBack (Android) oferecem navegação
+              completa por gestos e leitura em voz alta nativamente.
+            </p>
+          </li>
+
+        </ul>
+
+      </div><!-- /container -->
+    </section>
+
+
+    <!-- ┌─────────────────────────────────────┐
+         │  CARDS INFORMATIVOS EXTRAS          │
+         └─────────────────────────────────────┘ -->
+    <section id="inclusao"
+             class="section"
+             aria-labelledby="title-inclusao">
+      <div class="container">
+
+        <header class="section__header reveal">
+          <p class="section__eyebrow" aria-hidden="true">Por Que Importa</p>
+          <h2 class="section__title" id="title-inclusao">
+            Inclusão é <em>Responsabilidade</em>
+          </h2>
+          <p class="section__desc">
+            Acessibilidade beneficia a todos — não apenas quem possui deficiência.
+          </p>
+        </header>
+
+        <div class="cards-grid">
+
+          <article class="card reveal">
+            <div class="card__icon" role="img" aria-label="Ícone de direitos">⚖️</div>
+            <h3 class="card__title">Direito Legal</h3>
+            <p class="card__text">
+              No Brasil, a Lei Brasileira de Inclusão (Lei nº 13.146/2015)
+              e o Decreto nº 5.296/2004 exigem que sites e serviços digitais
+              públicos e empresariais sejam acessíveis. O descumprimento
+              pode gerar sanções administrativas e ações judiciais.
+            </p>
+          </article>
+
+          <article class="card reveal reveal-delay-1">
+            <div class="card__icon" role="img" aria-label="Ícone de pessoas">👥</div>
+            <h3 class="card__title">Mercado Ampliado</h3>
+            <p class="card__text">
+              Pessoas com deficiência representam cerca de 15% da população
+              mundial, ou 1 bilhão de pessoas. Acessibilidade abre seu produto
+              para um mercado enorme e frequentemente ignorado, com poder
+              de compra significativo.
+            </p>
+          </article>
+
+          <article class="card reveal reveal-delay-2">
+            <div class="card__icon" role="img" aria-label="Ícone de SEO">🔎</div>
+            <h3 class="card__title">SEO e Performance</h3>
+            <p class="card__text">
+              Práticas de acessibilidade melhoram o SEO: alt text ajuda
+              buscadores, estrutura semântica facilita indexação, velocidade
+              de carregamento beneficia todos. Um site acessível é
+              naturalmente mais bem posicionado nos resultados de busca.
+            </p>
+          </article>
+
+          <article class="card reveal reveal-delay-3">
+            <div class="card__icon" role="img" aria-label="Ícone de coração">❤️</div>
+            <h3 class="card__title">Benefício Universal</h3>
+            <p class="card__text">
+              Legendas ajudam quem está em locais barulhentos. Bom contraste
+              facilita leitura no sol. Navegação por teclado agiliza uso
+              para desenvolvedores. A acessibilidade cria experiências
+              melhores para absolutamente todas as pessoas.
+            </p>
+          </article>
+
+        </div><!-- /cards-grid -->
+
+      </div><!-- /container -->
+    </section>
+
+  </main>
+  <!-- /conteudo-principal -->
+
+
+  <!-- ════════════════════════════════════════════
+       RODAPÉ
+  ════════════════════════════════════════════ -->
+  <footer role="contentinfo" aria-label="Informações do projeto">
+    <div class="container">
+
+      <!-- Parte superior do rodapé -->
+      <div class="footer__top">
+
+        <!-- Marca / Créditos -->
+        <div>
+          <p class="footer__brand-name">
+            REA · Acessibilidade Digital
+          </p>
+          <p class="footer__brand-desc">
+            Recurso Educacional Aberto desenvolvido como trabalho acadêmico
+            sobre acessibilidade digital para pessoas com baixa visão.
+            Produzido com comprometimento com os princípios da Web aberta,
+            inclusiva e para todos.
+          </p>
+          <!-- Chip da autora -->
+          <div class="footer__author-chip"
+               aria-label="Autora do projeto">
+            <div class="author-avatar" aria-hidden="true">LF</div>
+            <span>
+              <strong>Luiza Figueiredo</strong> · 2310102544
+            </span>
+          </div>
+        </div>
+
+        <!-- Navegação rápida -->
+        <nav aria-label="Navegação rápida do rodapé">
+          <p class="footer__col-title">Seções</p>
+          <ul class="footer__links">
+            <li><a href="#o-que-e">O que é Acessibilidade</a></li>
+            <li><a href="#simulacao">Simulação Prática</a></li>
+            <li><a href="#wcag">Princípios WCAG</a></li>
+            <li><a href="#barreiras">Barreiras Digitais</a></li>
+            <li><a href="#boas-praticas">Boas Práticas</a></li>
+            <li><a href="#tecnologias">Tecnologias Assistivas</a></li>
+          </ul>
+        </nav>
+
+        <!-- Referências -->
+        <div>
+          <p class="footer__col-title">Referências</p>
+          <ul class="footer__links">
+            <li>
+              <a href="https://www.w3.org/WAI/WCAG21/quickref/"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="WCAG 2.1 – Abre em nova aba">
+                WCAG 2.1 ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://webaim.org"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="WebAIM – Abre em nova aba">
+                WebAIM ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://www.gov.br/governodigital/pt-br/acessibilidade-digital"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="Gov.br Acessibilidade – Abre em nova aba">
+                Gov.br Acessibilidade ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 aria-label="Lei Brasileira de Inclusão – Abre em nova aba">
+                Lei nº 13.146/2015 ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+
+      </div><!-- /footer__top -->
+
+      <!-- Parte inferior do rodapé -->
+      <div class="footer__bottom">
+
+        <!-- Licença Creative Commons + MIT -->
+        <div class="footer__license">
+          <a href="https://creativecommons.org/licenses/by/4.0/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="cc-badge"
+             aria-label="Licença Creative Commons CC BY 4.0 – Abre em nova aba">
+            CC BY 4.0
+          </a>
+          <a href="https://opensource.org/licenses/MIT"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="cc-badge"
+             aria-label="Licença MIT – Abre em nova aba"
+             style="margin-left:.5rem; background:#238636;">
+            MIT
+          </a>
+          <span>
+            Conteúdo educacional licenciado sob
+            <a href="https://creativecommons.org/licenses/by/4.0/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Creative Commons CC BY 4.0 – Abre em nova aba">
+              Creative Commons CC BY 4.0
+            </a>.
+            Código-fonte licenciado sob
+            <a href="https://opensource.org/licenses/MIT"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Licença MIT – Abre em nova aba">
+              MIT License
+            </a> (Software Livre).
+          </span>
+        </div>
+
+        <!-- Créditos -->
+        <p class="footer__credits">
+          Desenvolvido por <strong>Luiza Figueiredo Velasque</strong> · 2310102544<br />
+          <span style="font-size:.74rem; opacity:.6;">
+            UNIPAMPA — Alegrete, RS · Maio de 2026 · Recurso Educacional Aberto
+          </span>
+        </p>
+
+      </div><!-- /footer__bottom -->
+
+    </div><!-- /container -->
+  </footer>
+
+
+  <!-- Script principal -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>
